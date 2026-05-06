@@ -188,14 +188,24 @@ You were meant to be right here, exactly where you are, and I'm so grateful for 
 And no matter what life brings, I'm always here for you. You'll never have to face anything alone.
 You're not just my sister... you're my person ❤️`;
          
-         let i = 0;
-         function typeWriter() {
-           if (i < text.length) {
-             document.getElementById("typing-text").innerHTML += text.charAt(i);
-             i++;
-             setTimeout(typeWriter, 25); // speed (lower = faster)
-           }
-         }
+      let i = 0;
+
+function typeWriter() {
+  if (i < text.length) {
+    const char = text.charAt(i);
+
+    if (char === "\n") {
+      document.getElementById("typing-text").innerHTML += "<br><br>";
+    } else {
+      document.getElementById("typing-text").innerHTML += char;
+    }
+
+    i++;
+    setTimeout(typeWriter, 25);
+  }
+}
+
+window.onload = typeWriter;
          
          window.onload = typeWriter;
       </script>
